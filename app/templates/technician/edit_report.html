@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="alert alert-warning border-0 shadow-sm mb-4">
+                <i class="fas fa-exclamation-triangle me-2"></i> <strong>Mode: Editing Report.</strong> 
+                The patient will see the updated findings immediately after you save.
+            </div>
+            
+            <div class="card shadow border-0">
+                <div class="card-header bg-dark text-white p-3">
+                    <h5 class="mb-0">Update Findings for #REP-{{ report.id }}</h5>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST" enctype="multipart/form-data">
+                        {{ form.hidden_tag() }}
+                        
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Findings / Detailed Observations</label>
+                            {{ form.findings(class="form-control", rows="6") }}
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Result Level (Severity)</label>
+                                {{ form.severity(class="form-select") }}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Replace PDF (Optional)</label>
+                                {{ form.report_file(class="form-control") }}
+                                <p class="small text-muted mt-1">Leave empty to keep existing file: <code>{{ report.file_path }}</code></p>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">Update & Finalize Report</button>
+                            <a href="{{ url_for('technician.completed_tests') }}" class="btn btn-link">Cancel Changes</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

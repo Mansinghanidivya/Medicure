@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family: Arial, sans-serif; color: #333;">
+    <div style="max-width: 600px; margin: 0 auto; border: 1px solid #0d6efd; border-radius: 8px; overflow: hidden;">
+        <div style="background-color: #0d6efd; color: white; padding: 20px; text-align: center;">
+            <h1>Appointment Confirmed</h1>
+        </div>
+        <div style="padding: 20px;">
+            <p>Hello {{ user.full_name }},</p>
+            <p>Your diagnostic appointment has been successfully scheduled. Here are your details:</p>
+            
+            <table style="width: 100%; border-collapse: collapse;">
+                <tr><td style="padding: 8px 0; border-bottom: 1px solid #eee;"><strong>Reference ID:</strong></td><td>#{{ appointment.id }}</td></tr>
+                <tr><td style="padding: 8px 0; border-bottom: 1px solid #eee;"><strong>Test:</strong></td><td>{{ appointment.test.name }}</td></tr>
+                <tr><td style="padding: 8px 0; border-bottom: 1px solid #eee;"><strong>Laboratory:</strong></td><td>{{ appointment.lab.name }}</td></tr>
+                <tr><td style="padding: 8px 0; border-bottom: 1px solid #eee;"><strong>Date & Time:</strong></td><td>{{ appointment.scheduled_time.strftime('%B %d, %Y at %I:%M %p') }}</td></tr>
+                <tr><td style="padding: 8px 0; border-bottom: 1px solid #eee;"><strong>Location:</strong></td><td>{{ appointment.lab.address }}</td></tr>
+            </table>
+
+            <div style="margin-top: 20px; padding: 15px; background-color: #fff3cd; border-left: 5px solid #ffecb5;">
+                <p style="margin: 0;"><strong>Preparation:</strong> {{ appointment.test.preparation or "No special preparation required." }}</p>
+            </div>
+
+            <p>Please arrive 15 minutes before your scheduled time.</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5 text-center">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <i class="fas fa-hourglass-half fa-4x text-warning mb-4"></i>
+            <h3>Slot Unavailable</h3>
+            <p class="text-muted">The selected time slot is full. Join our waitlist, and we will notify you if a slot becomes available or if we open new timings.</p>
+            
+            <div class="card border-0 shadow-sm mt-4">
+                <div class="card-body">
+                    <form method="POST">
+                        <div class="mb-3 text-start">
+                            <label class="form-label">Priority Level</label>
+                            <select class="form-select" name="priority">
+                                <option value="Normal">Normal (General Checkup)</option>
+                                <option value="Urgent">Urgent (Symptoms present)</option>
+                                <option value="Emergency">Emergency (Immediate need)</option>
+                            </select>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-warning">Join Waitlist</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <a href="{{ url_for('patient.search_labs') }}" class="btn btn-link mt-3">Back to Search</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

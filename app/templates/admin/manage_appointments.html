@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container-fluid">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">All System Appointments</h5>
+            <div class="btn-group">
+                <button class="btn btn-sm btn-outline-secondary">Download Excel</button>
+                <button class="btn btn-sm btn-outline-secondary">Print List</button>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Date & Time</th>
+                            <th>Patient</th>
+                            <th>Laboratory</th>
+                            <th>Test</th>
+                            <th>Collection</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for apt in appointments %}
+                        <tr>
+                            <td>{{ apt.scheduled_time.strftime('%Y-%m-%d %H:%M') }}</td>
+                            <td>{{ apt.patient_user.full_name }}</td>
+                            <td>{{ apt.lab.name }}</td>
+                            <td>{{ apt.test.name }}</td>
+                            <td>{{ apt.collection_type }}</td>
+                            <td>
+                                {% if apt.status == 'Scheduled' %}
+                                <span class="badge bg-info">Scheduled</span>
+                                {% elif apt.status == 'Completed' %}
+                                <span class="badge bg-success">Completed</span>
+                                {% elif apt.status == 'Cancelled' %}
+                                <span class="badge bg-danger">Cancelled</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <a href="#" class="btn btn-sm btn-outline-primary">Details</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

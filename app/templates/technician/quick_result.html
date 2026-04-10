@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 text-center">
+            <h3 class="mb-4">Quick Result Entry</h3>
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body">
+                    <p class="text-muted mb-4">Patient: <strong>{{ appointment.patient_user.full_name }}</strong><br>Test: {{ appointment.test.name }}</p>
+                    <form method="POST">
+                        <div class="mb-3">
+                            <input type="text" name="quick_value" class="form-control form-control-lg text-center" placeholder="e.g., 110 mg/dL" required>
+                        </div>
+                        <div class="mb-4">
+                            <select class="form-select" name="severity">
+                                <option value="Normal">Normal</option>
+                                <option value="Abnormal">Abnormal</option>
+                                <option value="Critical">Critical</option>
+                            </select>
+                        </div>
+                        <div class="d-grid">
+                            <button class="btn btn-dark btn-lg">Submit Quick Report</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <p class="small text-muted">Note: Quick results do not generate a PDF file.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

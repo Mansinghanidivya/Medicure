@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3>Diagnostic Test Catalog</h3>
+        <a href="{{ url_for('admin.add_test') }}" class="btn btn-primary">+ Add New Test</a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Lab Assignment</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for test in tests %}
+                    <tr>
+                        <td><strong>{{ test.name }}</strong></td>
+                        <td>{{ test.category }}</td>
+                        <td>{{ test.lab.name }}</td>
+                        <td class="text-success fw-bold">₹{{ test.price }}</td>
+                        <td><span class="badge bg-success">Available</span></td>
+                        <td>
+                            <!-- 🔥 FIXED LINKS BELOW -->
+                            <a href="{{ url_for('admin.edit_test', id=test.id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+                            <a href="{{ url_for('admin.delete_test', id=test.id) }}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Remove this test?')">Delete</a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="6" class="text-center py-4">No tests found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

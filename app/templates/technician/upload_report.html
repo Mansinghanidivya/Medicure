@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow border-0">
+                <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center py-3">
+                    <h4 class="mb-0">Finalize Diagnostic Report</h4>
+                    <span class="badge bg-light text-dark">Appointment #{{ appointment.id }}</span>
+                </div>
+                <div class="card-body p-4">
+                    <!-- Patient Summary Banner -->
+                    <div class="alert alert-secondary mb-4 py-2">
+                        <div class="row small">
+                            <div class="col-md-4 border-end"><strong>Patient:</strong> {{ appointment.patient_user.full_name }}</div>
+                            <div class="col-md-4 border-end"><strong>Test:</strong> {{ appointment.test.name }}</div>
+                            <div class="col-md-4"><strong>Lab:</strong> {{ appointment.lab.name }}</div>
+                        </div>
+                    </div>
+
+                    <form method="POST">
+                        {{ form.hidden_tag() }}
+                        
+                        <!-- Findings Textbox -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Diagnostic Findings & Observations</label>
+                            {{ form.findings(class="form-control", rows="8", placeholder="Enter clinical observations, measurements, and conclusions here...") }}
+                            <small class="text-muted">These findings will be used to generate the official PDF report.</small>
+                        </div>
+
+                        <!-- Result Severity Selection -->
+                        <div class="row mb-4">
+                            <div class="col-md-12">
+                                <label class="form-label fw-bold">Result Level (Severity)</label>
+                                {{ form.severity(class="form-select") }}
+                                <small class="text-muted">This determines the color coding on the patient's dashboard.</small>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info border-0 shadow-sm">
+                            <i class="fas fa-magic me-2"></i> <strong>Note:</strong> The system will automatically generate a branded PDF report using these findings once you click publish.
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">Generate & Publish Report</button>
+                            <a href="{{ url_for('technician.dashboard') }}" class="btn btn-link text-muted">Discard & Return</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container text-center py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <i class="fas fa-user-shield fa-5x text-warning mb-4"></i>
+            <h1 class="fw-bold">Authentication Required</h1>
+            <p class="lead mb-4">Your session has expired or you are not authorized to view this record.</p>
+            <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+                <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-lg px-4 gap-3">Login to MediCure</a>
+                <a href="{{ url_for('auth.register') }}" class="btn btn-outline-secondary btn-lg px-4">Create Account</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

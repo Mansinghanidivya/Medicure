@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block title %}Patient Dashboard - MediCure{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row">
+        <!-- Sidebar Navigation -->
+        <div class="col-lg-3">
+            <div class="card shadow-sm border-0 rounded-3 mb-4">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <img src="{{ url_for('static', filename='images/avatar-placeholder.png') }}" class="rounded-circle border p-1" width="90">
+                    </div>
+                    <h5 class="mb-0">{{ current_user.full_name }}</h5>
+                    <p class="text-muted small">ID: MC-P-{{ current_user.id }}</p>
+                    <div class="badge bg-success-soft text-success mb-3">Verified Patient</div>
+                    <hr>
+                    <div class="nav flex-column nav-pills text-start">
+                        <a class="nav-link active mb-2" href="{{ url_for('patient.dashboard') }}"><i class="fas fa-home me-2"></i> Dashboard</a>
+                        <a class="nav-link mb-2" href="{{ url_for('patient.appointments') }}"><i class="fas fa-calendar-alt me-2"></i> My Bookings</a>
+                        <a class="nav-link mb-2" href="{{ url_for('patient.reports') }}"><i class="fas fa-file-medical me-2"></i> Test Reports</a>
+                        <a class="nav-link mb-2" href="{{ url_for('patient.complete_profile') }}"><i class="fas fa-user-edit me-2"></i> Edit Profile</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-lg-9">
+            <!-- Stats Row -->
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm bg-primary text-white">
+                        <div class="card-body">
+                            <h6>Upcoming Tests</h6>
+                            <h2 class="mb-0">{{ upcoming|length if upcoming else 0 }}</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm bg-success text-white">
+                        <div class="card-body">
+                            <h6>Ready Reports</h6>
+                            <h2 class="mb-0">{{ recent_reports|length if recent_reports else 0 }}</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm bg-warning text-dark">
+                        <div class="card-body">
+                            <h6>Waitlist Items</h6>
+                            <h2 class="mb-0">0</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upcoming Appointments -->
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Next Appointment</h5>
+                    <a href="{{ url_for('patient.search_labs') }}" class="btn btn-sm btn-primary">Book New Test</a>
+                </div>
+                <div class="card-body">
+                    {% if upcoming %}
+                        {% with appt = upcoming[0] %}
+                        <div class="d-flex align-items-center p-3 border rounded">
+                            <div class="bg-light-primary p-3 rounded me-3">
+                                <i class="fas fa-microscope fa-2x text-primary"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-1">{{ appt.test.name }}</h6>
+                                <p class="small text-muted mb-0">{{ appt.lab.name }}</p>
+                                <small class="text-primary font-weight-bold">{{ appt.scheduled_time.strftime('%d %b %Y, %I:%M %p') }}</small>
+                            </div>
+                            <div class="ms-auto text-end">
+                                <span class="badge bg-info mb-2 d-block">{{ appt.status }}</span>
+                                <a href="{{ url_for('patient.view_appointment', id=appt.id) }}" class="btn btn-sm btn-outline-secondary">Details</a>
+                            </div>
+                        </div>
+                        {% endwith %}
+                    {% else %}
+                        <p class="text-center text-muted py-4">No upcoming appointments. <a href="{{ url_for('patient.search_labs') }}">Book one now.</a></p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Recent Reports -->
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">Latest Test Reports</h5>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Test</th>
+                                <th>Lab</th>
+                                <th>Date</th>
+                                <th>Result</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for report in recent_reports %}
+                            <tr>
+                                <td><strong>{{ report.appointment.test.name }}</strong></td>
+                                <td>{{ report.appointment.lab.name }}</td>
+                                <td>{{ report.uploaded_at.strftime('%Y-%m-%d') }}</td>
+                                <td><span class="badge bg-{{ 'success' if report.severity == 'Normal' else 'danger' if report.severity == 'Critical' else 'warning' }}">{{ report.severity }}</span></td>
+                                <td><a href="{{ url_for('patient.view_report', id=report.id) }}" class="btn btn-sm btn-dark"><i class="fas fa-download"></i></a></td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="5" class="text-center py-4 text-muted">No reports found.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

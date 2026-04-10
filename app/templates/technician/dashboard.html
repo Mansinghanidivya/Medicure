@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row mb-4 align-items-center">
+        <div class="col-md-8">
+            <h3 class="fw-bold"><i class="fas fa-flask text-primary me-2"></i> Technician Workspace</h3>
+            <p class="text-muted">Welcome, {{ current_user.full_name }}. Monitor pending samples and finalize reports here.</p>
+        </div>
+        <div class="col-md-4 text-md-end">
+            <a href="{{ url_for('technician.batch_upload') }}" class="btn btn-outline-primary">
+                <i class="fas fa-layer-group me-1"></i> Batch Upload
+            </a>
+        </div>
+    </div>
+
+    <!-- Personal Stats -->
+    <div class="row g-3 mb-4 text-center">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h6 class="text-uppercase text-muted small fw-bold">Pending Tests</h6>
+                    <h2 class="text-warning mb-0">{{ pending_count }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h6 class="text-uppercase text-muted small fw-bold">Completed Today</h6>
+                    <h2 class="text-success mb-0">{{ completed_today }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h6 class="text-uppercase text-muted small fw-bold">Avg. Turnaround</h6>
+                    <h2 class="text-info mb-0">4.2h</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Urgent Pending Tests -->
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-white d-flex justify-content-between">
+                    <h5 class="mb-0">Priority List (Samples Collected)</h5>
+                    <a href="{{ url_for('technician.pending_tests') }}" class="small">See All Pending</a>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>Patient</th>
+                                <th>Test Name</th>
+                                <th>Time Lapsed</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for test in priority_tests %}
+                            <tr>
+                                <td>#{{ test.id }}</td>
+                                <td><strong>{{ test.patient_user.full_name }}</strong></td>
+                                <td>{{ test.test.name }}</td>
+                                <td><span class="text-danger small"><i class="fas fa-clock me-1"></i> 2h 15m</span></td>
+                                <td>
+                                    <a href="{{ url_for('technician.upload_report', id=test.id) }}" class="btn btn-sm btn-primary">Add Results</a>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="5" class="text-center py-4">No urgent tests currently.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity Sidebar -->
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">Quick Menu</h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="{{ url_for('technician.pending_tests') }}" class="list-group-item list-group-item-action py-3">
+                        <i class="fas fa-vial me-2 text-warning"></i> Pending Sample Collection
+                    </a>
+                    <a href="{{ url_for('technician.completed_tests') }}" class="list-group-item list-group-item-action py-3">
+                        <i class="fas fa-check-circle me-2 text-success"></i> History of Finalized Reports
+                    </a>
+                    <a href="{{ url_for('technician.statistics') }}" class="list-group-item list-group-item-action py-3">
+                        <i class="fas fa-chart-line me-2 text-info"></i> Performance Stats
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

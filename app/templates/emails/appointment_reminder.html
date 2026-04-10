@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family: Arial, sans-serif;">
+    <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
+        <h3>Reminder: Your Appointment is Tomorrow</h3>
+        <p>Dear {{ user.full_name }},</p>
+        <p>This is a friendly reminder for your scheduled test at <strong>{{ appointment.lab.name }}</strong>.</p>
+        <p><strong>Scheduled Time:</strong> {{ appointment.scheduled_time.strftime('%I:%M %p') }}</p>
+        
+        <p style="color: #dc3545;"><strong>Important:</strong> {{ appointment.test.preparation }}</p>
+        
+        <p>If you need to reschedule or cancel, please visit your dashboard at least 4 hours before your slot.</p>
+        <a href="{{ url_for('patient.dashboard', _external=True) }}">Manage Appointment</a>
+    </div>
+</body>
+</html>

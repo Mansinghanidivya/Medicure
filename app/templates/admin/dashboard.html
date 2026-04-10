@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Header Section -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-0">Admin Dashboard</h2>
+            <p class="text-muted">System Overview and Management Hub</p>
+        </div>
+        <div class="text-muted">
+            <i class="fas fa-calendar-alt me-1"></i> Today is {{ now.strftime('%d %b, %Y') }}
+        </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 border-start border-primary border-4 h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6 class="text-muted text-uppercase small fw-bold">Labs</h6>
+                            <h3 class="mb-0">{{ lab_count }}</h3>
+                        </div>
+                        <div class="text-primary fs-3"><i class="fas fa-flask"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 border-start border-success border-4 h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6 class="text-muted text-uppercase small fw-bold">Available Tests</h6>
+                            <h3 class="mb-0">{{ test_count }}</h3>
+                        </div>
+                        <div class="text-success fs-3"><i class="fas fa-microscope"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 border-start border-info border-4 h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6 class="text-muted text-uppercase small fw-bold">Patients</h6>
+                            <h3 class="mb-0">{{ patient_count }}</h3>
+                        </div>
+                        <div class="text-info fs-3"><i class="fas fa-user-injured"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 border-start border-warning border-4 h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6 class="text-muted text-uppercase small fw-bold">Total Revenue</h6>
+                            <h3 class="mb-0">₹{{ "{:,.2f}".format(revenue) }}</h3>
+                        </div>
+                        <div class="text-warning fs-3"><i class="fas fa-dollar-sign"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Management Actions -->
+    <h5 class="mb-3 fw-bold">Quick Actions</h5>
+    <div class="row g-3 mb-5">
+        <div class="col-md-4">
+            <a href="{{ url_for('admin.manage_labs') }}" class="btn btn-outline-primary w-100 py-3 shadow-sm bg-white">
+                <i class="fas fa-building d-block mb-2 fs-4"></i> Manage Laboratories
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="{{ url_for('admin.manage_tests') }}" class="btn btn-outline-success w-100 py-3 shadow-sm bg-white">
+                <i class="fas fa-vials d-block mb-2 fs-4"></i> Manage Diagnostic Tests
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="{{ url_for('admin.manage_users') }}" class="btn btn-outline-info w-100 py-3 shadow-sm bg-white">
+                <i class="fas fa-users-cog d-block mb-2 fs-4"></i> Manage Staff & Users
+            </a>
+        </div>
+    </div>
+
+    <!-- Recent Appointments Table -->
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+            <h5 class="mb-0 fw-bold">Recent System Appointments</h5>
+            <a href="#" class="btn btn-sm btn-link text-decoration-none">View All</a>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">ID</th>
+                        <th>Patient</th>
+                        <th>Laboratory</th>
+                        <th>Test</th>
+                        <th>Status</th>
+                        <th class="text-end pe-4">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for appt in appointments %}
+                    <tr>
+                        <td class="ps-4">#{{ appt.id }}</td>
+                        <td>
+                            <div class="fw-bold">{{ appt.patient_user.full_name }}</div>
+                            <small class="text-muted">{{ appt.patient_user.email }}</small>
+                        </td>
+                        <td>{{ appt.lab.name }}</td>
+                        <td>{{ appt.test.name }}</td>
+                        <td>
+                            {% if appt.status == 'Scheduled' %}
+                                <span class="badge bg-primary">Scheduled</span>
+                            {% elif appt.status == 'Completed' %}
+                                <span class="badge bg-success">Completed</span>
+                            {% elif appt.status == 'Cancelled' %}
+                                <span class="badge bg-danger">Cancelled</span>
+                            {% else %}
+                                <span class="badge bg-info text-dark">{{ appt.status }}</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-end pe-4">
+                            <a href="#" class="btn btn-sm btn-light border">Details</a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center py-5 text-muted">
+                            <i class="fas fa-calendar-times fa-3x mb-3 d-block opacity-25"></i>
+                            No appointments have been booked in the system yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

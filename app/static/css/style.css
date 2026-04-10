@@ -1,0 +1,136 @@
+/* MediCure Custom Theme: Medical Mint & Sage */
+:root {
+    --primary-green: #3dbe94;      /* Main Green */
+    --dark-green: #2d8f6f;         /* Hover Green */
+    --light-green: #e8f6f1;        /* Backgrounds/Cards */
+    --accent-teal: #008080;        /* Secondary accents */
+    --soft-white: #f4f9f7;         /* Page background */
+    --text-dark: #2c3e50;
+}
+
+body {
+    background-color: var(--soft-white);
+    color: var(--text-dark);
+    font-family: 'Inter', sans-serif;
+}
+
+/* --- Overriding Bootstrap Primary Colors --- */
+
+.btn-primary {
+    background-color: var(--primary-green) !important;
+    border-color: var(--primary-green) !important;
+    color: white !important;
+}
+
+.btn-primary:hover {
+    background-color: var(--dark-green) !important;
+    border-color: var(--dark-green) !important;
+}
+
+.btn-outline-primary {
+    color: var(--primary-green) !important;
+    border-color: var(--primary-green) !important;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-green) !important;
+    color: white !important;
+}
+
+.bg-primary {
+    background-color: var(--primary-green) !important;
+}
+
+.text-primary {
+    color: var(--primary-green) !important;
+}
+
+/* --- Custom Components --- */
+
+.navbar {
+    border-bottom: 3px solid var(--primary-green);
+}
+
+.navbar-brand {
+    color: var(--primary-green) !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.5px;
+}
+
+.card {
+    border: none !important;
+    border-radius: 12px !important;
+    transition: transform 0.2s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05) !important;
+}
+
+/* Stats Cards in Dashboard */
+.border-start-primary {
+    border-left: 5px solid var(--primary-green) !important;
+}
+
+.border-start-success {
+    border-left: 5px solid #2ecc71 !important;
+}
+
+.border-start-info {
+    border-left: 5px solid var(--accent-teal) !important;
+}
+
+/* Custom Table Headers */
+.table-light th {
+    background-color: var(--light-green) !important;
+    color: var(--dark-green);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+/* Badges */
+.badge.bg-primary {
+    background-color: var(--light-green) !important;
+    color: var(--dark-green) !important;
+}
+/* --- Force Logo & Brand Text to Green --- */
+
+/* Targets the 'MEDICURE' text */
+.navbar-brand {
+    color: #3dbe94 !important; 
+    font-weight: 800 !important;
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Targets the Medical Icon specifically */
+.navbar-brand i, 
+.navbar-brand .fas, 
+.navbar-brand .fa-hand-holding-medical {
+    color: #3dbe94 !important;
+    margin-right: 10px;
+}
+
+/* Ensures the color stays green even when you hover over it */
+.navbar-brand:hover {
+    color: #2d8f6f !important;
+}
+/* Custom Pill Buttons */
+.rounded-pill {
+    border-radius: 50px !important;
+    font-weight: 600;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+}
+
+.btn-outline-primary {
+    border-width: 2px !important;
+}
+
+/* Navbar Links Hover Effect */
+.navbar-nav .nav-link:hover {
+    color: var(--primary-green) !important;
+}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5 col-lg-4">
+            <div class="card shadow-lg border-0 rounded-3">
+                <div class="card-body p-4 p-md-5">
+                    <h3 class="text-center fw-bold mb-4">MediCure Login</h3>
+                    
+                    <form method="POST" action="{{ url_for('auth.login') }}">
+                        <!-- CSRF Protection (DO NOT REMOVE) -->
+                        {{ form.hidden_tag() }}
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Email Address</label>
+                            {{ form.email(class="form-control form-control-lg", placeholder="email@example.com") }}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            {{ form.password(class="form-control form-control-lg") }}
+                        </div>
+                        
+                        <div class="mb-3 form-check">
+                            {{ form.remember(class="form-check-input") }}
+                            <label class="form-check-label">Remember Me</label>
+                        </div>
+                        
+                        <div class="d-grid mb-3">
+                            <button type="submit" class="btn btn-primary btn-lg">Login</button>
+                        </div>
+                        
+                        <div class="text-center">
+                            <a href="{{ url_for('auth.forgot_password') }}" class="small text-decoration-none text-muted">Forgot Password?</a>
+                            <hr class="my-4">
+                            <p class="small mb-0">New to MediCure? <br>
+                                <a href="{{ url_for('auth.register_patient') }}" class="fw-bold text-decoration-none">Create a Patient Account</a>
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

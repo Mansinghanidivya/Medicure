@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-dark text-white p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h4 class="mb-0">Diagnostic Report</h4>
+                            <small>Report ID: #REP-{{ report.id }}</small>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge bg-{{ 'success' if report.severity == 'Normal' else 'danger' if report.severity == 'Critical' else 'warning' }} fs-6">
+                                {{ report.severity }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row mb-4">
+                        <div class="col-sm-6">
+                            <label class="text-muted small">PATIENT</label>
+                            <p class="fw-bold fs-5">{{ current_user.full_name }}</p>
+                        </div>
+                        <div class="col-sm-6 text-sm-end">
+                            <label class="text-muted small">LABORATORY</label>
+                            <p class="fw-bold">{{ report.appointment.lab.name }}</p>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div class="py-3">
+                        <h5 class="text-primary mb-3">Test: {{ report.appointment.test.name }}</h5>
+                        <label class="fw-bold">Findings / Observations:</label>
+                        <div class="p-3 bg-light rounded mt-2 border">
+                            {{ report.findings | safe }}
+                        </div>
+                    </div>
+
+                    <div class="alert alert-secondary mt-4">
+                        <small><i class="fas fa-info-circle me-1"></i> This is a digitally generated report. Please consult your physician for a detailed clinical correlation.</small>
+                    </div>
+                </div>
+                <div class="card-footer bg-white p-4 text-center">
+                    {% if report.file_path %}
+                        <a href="{{ url_for('static', filename='uploads/reports/' + report.file_path) }}" target="_blank" class="btn btn-primary btn-lg px-5">
+                            <i class="fas fa-file-pdf me-2"></i> Download Full PDF Report
+                        </a>
+                    {% else %}
+                        <button class="btn btn-secondary btn-lg disabled">PDF Not Available</button>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

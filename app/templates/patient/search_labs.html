@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h2 class="display-6 fw-bold">Find a Diagnostic Center</h2>
+        <p class="text-muted">Search by laboratory name or location</p>
+    </div>
+
+    <div class="row justify-content-center mb-5">
+        <div class="col-md-8">
+            <div class="input-group input-group-lg shadow-sm">
+                <span class="input-group-text bg-white border-end-0"><i class="fas fa-search text-muted"></i></span>
+                <input type="text" class="form-control border-start-0" placeholder="Search for labs near you...">
+                <button class="btn btn-primary px-4">Search</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        {% for lab in labs %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm border-0 card-hover">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <h5 class="card-title fw-bold mb-0">{{ lab.name }}</h5>
+                        <span class="badge bg-success">Active</span>
+                    </div>
+                    <p class="text-muted small mb-3"><i class="fas fa-map-marker-alt me-2"></i>{{ lab.location }}</p>
+                    <p class="card-text text-truncate small">{{ lab.address }}</p>
+                    <hr>
+                    <div class="d-grid">
+                        <a href="{{ url_for('patient.view_lab', id=lab.id) }}" class="btn btn-outline-primary">View Available Tests</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

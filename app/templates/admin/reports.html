@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container-fluid">
+    <h2 class="mb-4">Diagnostic Report Logs</h2>
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Report ID</th>
+                        <th>Patient</th>
+                        <th>Test</th>
+                        <th>Severity</th>
+                        <th>Technician</th>
+                        <th>Finalized At</th>
+                        <th>View</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for report in reports %}
+                    <tr>
+                        <td>REP-{{ report.id }}</td>
+                        <td>{{ report.appointment.patient_user.full_name }}</td>
+                        <td>{{ report.appointment.test.name }}</td>
+                        <td>
+                            {% if report.severity == 'Critical' %}
+                                <span class="text-danger fw-bold"><i class="fas fa-exclamation-triangle"></i> Critical</span>
+                            {% elif report.severity == 'Abnormal' %}
+                                <span class="text-warning fw-bold">Abnormal</span>
+                            {% else %}
+                                <span class="text-success">Normal</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ report.technician.full_name }}</td>
+                        <td>{{ report.uploaded_at.strftime('%Y-%m-%d') }}</td>
+                        <td>
+                            <a href="{{ url_for('static', filename='uploads/reports/' + report.file_path) }}" target="_blank" class="btn btn-sm btn-link">
+                                <i class="fas fa-file-pdf"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

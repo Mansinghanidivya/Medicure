@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <h3 class="mb-4"><i class="fas fa-boxes text-primary me-2"></i> Batch Report Processing</h3>
+    
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body bg-light">
+            <h5>Step 1: Select Patients</h5>
+            <p class="small text-muted">Select multiple patients to bulk-process their reports.</p>
+            <div class="table-responsive">
+                <table class="table table-sm bg-white border">
+                    <thead>
+                        <tr>
+                            <th width="40"><input type="checkbox"></th>
+                            <th>ID</th>
+                            <th>Patient Name</th>
+                            <th>Test</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for test in priority_tests %}
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td>#{{ test.id }}</td>
+                            <td>{{ test.patient_user.full_name }}</td>
+                            <td>{{ test.test.name }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="mt-3">
+                <a href="{{ url_for('technician.batch_upload_form') }}" class="btn btn-primary">Proceed to Step 2: Upload Files</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

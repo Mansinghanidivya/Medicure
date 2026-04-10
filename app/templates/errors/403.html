@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container text-center py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="mb-4">
+                <span class="fa-stack fa-4x">
+                    <i class="fas fa-lock fa-stack-1x text-danger"></i>
+                    <i class="fas fa-ban fa-stack-2x text-muted opacity-25"></i>
+                </span>
+            </div>
+            <h1 class="text-danger fw-bold">Access Denied</h1>
+            <h3 class="mb-4">Permission Required</h3>
+            <p class="text-muted mb-5">
+                You do not have the necessary administrative privileges to view this diagnostic module. 
+                Please contact the system administrator if you believe this is an error.
+            </p>
+            <button onclick="history.back()" class="btn btn-outline-secondary btn-lg px-4 me-2">Go Back</button>
+            <a href="{{ url_for('main.index') }}" class="btn btn-primary btn-lg px-4">Dashboard</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

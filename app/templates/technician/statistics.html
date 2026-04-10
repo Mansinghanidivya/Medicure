@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <h3 class="mb-4">My Performance Metrics</h3>
+    
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 mb-4 p-4 text-center">
+                <h6>Monthly Completion Rate</h6>
+                <div class="display-4 text-primary fw-bold">98%</div>
+                <p class="text-muted small mt-2">Target: 95%</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 mb-4 p-4 text-center">
+                <h6>Average Report Accuracy</h6>
+                <div class="display-4 text-success fw-bold">4.9/5</div>
+                <p class="text-muted small mt-2">Based on Peer Review</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <h5 class="card-title">Completed Tests (Last 30 Days)</h5>
+            <div style="height: 300px;" class="bg-light d-flex align-items-center justify-content-center text-muted">
+                [ Chart Placeholder: Test Categories vs Quantity ]
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

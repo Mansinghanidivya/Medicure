@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow border-0">
+                <div class="card-header bg-primary text-white py-3">
+                    <h4 class="mb-0"><i class="fas fa-user-plus me-2"></i> Walk-in Registration & Booking</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST">
+                        {{ form.hidden_tag() }}
+                        
+                        <h5 class="mb-3 text-primary border-bottom pb-2">Step 1: Patient Information</h5>
+                        <div class="row mb-4">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Patient Full Name</label>
+                                {{ form.full_name(class="form-control", placeholder="John Doe") }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Email / Contact ID</label>
+                                {{ form.email(class="form-control", placeholder="email@example.com") }}
+                            </div>
+                        </div>
+
+                        <h5 class="mb-3 text-primary border-bottom pb-2">Step 2: Test Details</h5>
+                        <div class="row mb-4">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Select Laboratory</label>
+                                {{ form.lab(class="form-select") }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Select Test</label>
+                                {{ form.test(class="form-select") }}
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Date & Time</label>
+                                {{ form.scheduled_time(class="form-control", type="datetime-local") }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Payment Status</label>
+                                <select class="form-select" name="payment_status">
+                                    <option value="Paid">Paid (Cash/Card)</option>
+                                    <option value="Pending">Pending</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg">Complete Booking & Print Receipt</button>
+                            <a href="{{ url_for('receptionist.dashboard') }}" class="btn btn-link text-muted">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

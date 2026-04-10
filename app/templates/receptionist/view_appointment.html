@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow border-0">
+                <div class="card-body p-5">
+                    <h5 class="text-uppercase text-muted small text-center">Appointment Detail View</h5>
+                    <h2 class="text-center mb-4">#{{ appointment.id }} - 
+                        {{ appointment.patient_user.full_name if appointment.patient_user else 'Unknown Patient' }}
+                    </h2>
+                    <hr>
+
+                    <div class="row mt-4">
+                        <div class="col-md-6 mb-3">
+                            <label class="small text-muted fw-bold text-uppercase">Diagnostic Test</label>
+                            <p class="fs-5">{{ appointment.test.name if appointment.test else 'Test Deleted' }}</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="small text-muted fw-bold text-uppercase">Laboratory</label>
+                            <p class="fs-5">{{ appointment.lab.name if appointment.lab else 'Lab Deleted' }}</p>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <label class="small text-muted fw-bold text-uppercase">Scheduled Time</label>
+                            <p class="fs-5 text-primary">{{ appointment.scheduled_time.strftime('%d %b, %I:%M %p') }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="small text-muted fw-bold text-uppercase">Current Status</label>
+                            <div>
+                                <span class="badge bg-info fs-6">{{ appointment.status }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-light border p-3 mb-4">
+                        <i class="fas fa-info-circle me-2"></i> 
+                        <strong>Action Required:</strong> Use the buttons below to check the patient in or cancel the booking.
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-grid gap-2">
+                        <!-- We use a hidden input for the status update -->
+                        <form action="{{ url_for('receptionist.update_status', id=appointment.id) }}" method="POST">
+                            <!-- 🔥 ADDED THIS: Security token to prevent silent failure -->
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            
+                            <input type="hidden" name="status" value="Confirmed">
+                            <button type="submit" class="btn btn-success btn-lg w-100 mb-2">
+                                <i class="fas fa-check-circle me-2"></i> Confirm Arrival (Check-in)
+                            </button>
+                        </form>
+
+                        <form action="{{ url_for('receptionist.update_status', id=appointment.id) }}" method="POST">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <input type="hidden" name="status" value="Cancelled">
+                            <button type="submit" class="btn btn-outline-danger w-100">
+                                <i class="fas fa-times-circle me-2"></i> Cancel Appointment
+                            </button>
+                        </form>
+                        
+                        <a href="{{ url_for('receptionist.dashboard') }}" class="btn btn-link text-muted mt-3">
+                            <i class="fas fa-arrow-left me-1"></i> Back to Dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family: Arial, sans-serif;">
+    <div style="max-width: 600px; margin: 0 auto; padding: 20px; text-align: center; border: 2px solid #198754; border-radius: 10px;">
+        <h2 style="color: #198754;">Your Diagnostic Report is Ready</h2>
+        <p>Hello {{ user.full_name }},</p>
+        <p>Your results for the <strong>{{ appointment.test.name }}</strong> conducted on {{ appointment.scheduled_time.strftime('%Y-%m-%d') }} are now available for viewing.</p>
+        
+        <div style="margin: 30px 0;">
+            <a href="{{ url_for('patient.reports', _external=True) }}" 
+               style="padding: 15px 30px; background-color: #198754; color: white; text-decoration: none; border-radius: 5px; font-weight: bold;">
+               View/Download Report
+            </a>
+        </div>
+        
+        <p style="font-size: 0.85em; color: #666;">For your security, medical reports are not sent directly via email. Please log in to our secure portal to access your records.</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+            <form class="row g-3">
+                <div class="col-md-4">
+                    <input type="text" class="form-control" placeholder="Search Patient Name or ID...">
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select">
+                        <option selected>All Statuses</option>
+                        <option>Scheduled</option>
+                        <option>Confirmed</option>
+                        <option>Cancelled</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <input type="date" class="form-control">
+                </div>
+                <div class="col-md-2 d-grid">
+                    <button type="submit" class="btn btn-primary">Filter</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Patient</th>
+                        <th>Lab & Test</th>
+                        <th>Date/Time</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for appt in appointments %}
+                    <tr>
+                        <td>#{{ appt.id }}</td>
+                        <td>{{ appt.patient_user.full_name }}</td>
+                        <td>
+                            <div class="small fw-bold">{{ appt.lab.name }}</div>
+                            <div class="small text-muted">{{ appt.test.name }}</div>
+                        </td>
+                        <td>{{ appt.scheduled_time.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td><span class="badge bg-primary">{{ appt.status }}</span></td>
+                        <td>
+                            <a href="{{ url_for('receptionist.view_appointment', id=appt.id) }}" class="btn btn-sm btn-outline-dark">Manage</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

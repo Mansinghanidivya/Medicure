@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
+    <div style="max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e1e1e1; border-radius: 10px;">
+        <h2 style="color: #0d6efd;">Welcome to MediCure, {{ user.full_name }}!</h2>
+        <p>Thank you for joining our digital diagnostic platform. We are committed to making your healthcare journey seamless and efficient.</p>
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 5px; margin: 20px 0;">
+            <p><strong>With your account, you can:</strong></p>
+            <ul>
+                <li>Book diagnostic tests at your preferred laboratories</li>
+                <li>Access your medical reports digitally anytime, anywhere</li>
+                <li>Manage appointments and join waitlists for peak hours</li>
+            </ul>
+        </div>
+        <p>Click the button below to complete your profile and book your first test:</p>
+        <a href="{{ url_for('auth.login', _external=True) }}" 
+           style="display: inline-block; padding: 12px 25px; background-color: #0d6efd; color: white; text-decoration: none; border-radius: 5px;">
+           Login to My Account
+        </a>
+        <p style="margin-top: 30px; font-size: 0.9em; color: #777;">If you did not create this account, please ignore this email.</p>
+    </div>
+</body>
+</html>

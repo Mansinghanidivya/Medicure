@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card shadow border-0">
+                <div class="card-body p-4">
+                    <h3 class="text-center mb-4">Book an Appointment</h3>
+                    <div class="alert alert-info small">
+                        <i class="fas fa-info-circle me-2"></i> You are booking <strong>{{ test.name }}</strong> at <strong>{{ lab.name }}</strong>.
+                    </div>
+                    
+                    <form method="POST">
+                        {{ form.hidden_tag() }}
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Select Date & Preferred Time</label>
+                            {{ form.scheduled_time(class="form-control", type="datetime-local") }}
+                            <small class="text-muted">Lab hours: 08:00 AM - 08:00 PM</small>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">Sample Collection Method</label>
+                            {{ form.collection_type(class="form-select") }}
+                            <small class="text-muted">Home collection might incur additional charges.</small>
+                        </div>
+
+                        <div class="card bg-light mb-4 border-0">
+                            <div class="card-body py-2">
+                                <div class="d-flex justify-content-between">
+                                    <span>Test Fee</span>
+                                    <strong>₹{{ test.price }}</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">Confirm Booking</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

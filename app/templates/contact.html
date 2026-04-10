@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow-lg border-0">
+                <div class="row g-0">
+                    <div class="col-md-5 bg-primary text-white p-5 rounded-start">
+                        <h3 class="mb-4">Contact Information</h3>
+                        <p class="mb-4">Have questions? Our support team is available 24/7 to assist you with bookings and reports.</p>
+                        <ul class="list-unstyled">
+                            <li class="mb-3"><i class="fas fa-map-marker-alt me-3"></i> 123 Healthcare Way, NY 10001</li>
+                            <li class="mb-3"><i class="fas fa-phone-alt me-3"></i> +1 (555) 000-1234</li>
+                            <li class="mb-3"><i class="fas fa-envelope me-3"></i> support@medicure.com</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-7 p-5 bg-white">
+                        <h3 class="mb-4">Send us a Message</h3>
+                        <form method="POST">
+                            <div class="mb-3">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" class="form-control" placeholder="John Doe">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-control" placeholder="john@example.com">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Subject</label>
+                                <input type="text" class="form-control">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Message</label>
+                                <textarea class="form-control" rows="4"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary px-4">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

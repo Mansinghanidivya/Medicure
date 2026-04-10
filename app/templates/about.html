@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row align-items-center mb-5">
+        <div class="col-lg-6">
+            <h2 class="fw-bold mb-4">Our Mission at <span class="text-primary">MediCure</span></h2>
+            <p class="lead text-muted">MediCure was founded to bridge the gap between patients and diagnostic excellence through digital innovation.</p>
+            <p>Our platform streamlines the entire diagnostic process, ensuring that laboratory operations are transparent, efficient, and patient-centric. We believe that healthcare technology should be accessible, secure, and easy to use for everyone—from patients to lab technicians.</p>
+        </div>
+        <div class="col-lg-6">
+            <img src="{{ url_for('static', filename='images/about-story.jpg') }}" class="img-fluid rounded shadow" alt="About MediCure">
+        </div>
+    </div>
+
+    <div class="row g-4 text-center mt-4">
+        <div class="col-md-4">
+            <div class="p-4 bg-white shadow-sm rounded border-bottom border-primary border-4">
+                <h3 class="fw-bold text-primary">50+</h3>
+                <p class="text-muted mb-0">Partner Laboratories</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-4 bg-white shadow-sm rounded border-bottom border-success border-4">
+                <h3 class="fw-bold text-success">10k+</h3>
+                <p class="text-muted mb-0">Monthly Tests</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-4 bg-white shadow-sm rounded border-bottom border-info border-4">
+                <h3 class="fw-bold text-info">99%</h3>
+                <p class="text-muted mb-0">Accuracy Rate</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

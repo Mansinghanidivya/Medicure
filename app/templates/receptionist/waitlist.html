@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <h3 class="mb-4"><i class="fas fa-hourglass-start text-warning me-2"></i> Waitlist Management</h3>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card shadow-sm border-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Priority</th>
+                                <th>Patient Name</th>
+                                <th>Requested Lab</th>
+                                <th>Test</th>
+                                <th>Added Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for entry in waitlist_entries %}
+                            <tr>
+                                <td>
+                                    <span class="badge bg-{{ 'danger' if entry.priority == 'Emergency' else 'warning' if entry.priority == 'Urgent' else 'info' }}">
+                                        {{ entry.priority }}
+                                    </span>
+                                </td>
+                                <td>{{ entry.patient_user.full_name }}</td>
+                                <td>{{ entry.lab.name }}</td>
+                                <td>{{ entry.test.name }}</td>
+                                <td>{{ entry.added_at.strftime('%Y-%m-%d') }}</td>
+                                <td><span class="badge border text-dark">{{ entry.status }}</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-success">Assign Slot</button>
+                                    <button class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="7" class="text-center py-5 text-muted">No patients currently on the waitlist.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

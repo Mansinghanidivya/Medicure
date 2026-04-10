@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        @page { size: a4 portrait; margin: 2cm; }
+        body { font-family: Helvetica, Arial, sans-serif; color: #333; }
+        .header { text-align: center; border-bottom: 2px solid #0d6efd; padding-bottom: 10px; }
+        .report-title { font-size: 24px; color: #0d6efd; margin-top: 10px; }
+        .section { margin-top: 20px; }
+        .grid { display: block; width: 100%; }
+        .label { font-weight: bold; color: #666; font-size: 10px; }
+        .value { font-size: 14px; margin-bottom: 10px; }
+        .findings-box { background-color: #f8f9fa; border: 1px solid #ddd; padding: 15px; min-height: 200px; }
+        .footer { margin-top: 50px; font-size: 10px; text-align: center; color: #999; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>MEDICURE DIAGNOSTICS</h1>
+        <p>{{ data.lab_name }} | {{ data.lab_address }}</p>
+        <div class="report-title">OFFICIAL TEST REPORT</div>
+    </div>
+
+    <div class="section">
+        <table width="100%">
+            <tr>
+                <td width="50%">
+                    <div class="label">PATIENT NAME</div>
+                    <div class="value">{{ data.patient_name }}</div>
+                    <div class="label">PATIENT ID</div>
+                    <div class="value">MC-P-{{ data.patient_id }}</div>
+                </td>
+                <td width="50%">
+                    <div class="label">DATE OF REPORT</div>
+                    <div class="value">{{ data.date }}</div>
+                    <div class="label">TEST PERFORMED</div>
+                    <div class="value">{{ data.test_name }}</div>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <div class="label">DIAGNOSTIC FINDINGS & OBSERVATIONS</div>
+        <div class="findings-box">
+            {{ data.findings | safe }}
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="label">RESULT SEVERITY</div>
+        <div class="value" style="color: {% if data.severity == 'Normal' %}green{% else %}red{% endif %};">
+            {{ data.severity }}
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>This is a computer-generated report and does not require a physical signature.</p>
+        <p>MediCure Lab Management System &copy; 2023</p>
+    </div>
+</body>
+</html>
